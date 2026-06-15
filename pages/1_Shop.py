@@ -36,37 +36,53 @@ h1,h2,h3{
     color:#1B1B3A;
 }
 
-.stTextInput input,
-.stSelectbox div[data-baseweb="select"]{
-    border-radius:16px !important;
+/* Inputs */
+
+.stTextInput input{
+    border-radius:14px !important;
 }
 
+.stSelectbox div[data-baseweb="select"]{
+    border-radius:14px !important;
+}
+
+/* Buttons */
+
 .stButton > button{
-    border-radius:14px;
+    width:100%;
+    background:white;
+    color:#1B1B3A;
+    border-radius:12px;
+    border:1px solid #E5E7EB;
     font-weight:700;
-    border:1px solid #E5E5E5;
+    padding:10px;
 }
 
 .stButton > button:hover{
+    background:#FF6B6B;
+    color:white;
     border-color:#FF6B6B;
 }
 
-div[data-testid="metric-container"]{
-    background:white;
-    border:1px solid #EFE8E0;
-    border-radius:16px;
-    padding:12px;
-}
+/* Product Cards */
 
 [data-testid="stVerticalBlockBorderWrapper"]{
     background:white !important;
+    border-radius:18px !important;
     border:none !important;
-    border-radius:24px !important;
+    padding:24px !important;
+    margin-bottom:28px !important;
+
     box-shadow:
-        0 10px 30px rgba(0,0,0,0.08),
-        0 3px 10px rgba(0,0,0,0.04) !important;
-    padding:22px !important;
-    margin-bottom:25px !important;
+        0 4px 12px rgba(0,0,0,0.08) !important;
+
+    transition:all 0.25s ease;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"]:hover{
+    transform:translateY(-4px);
+    box-shadow:
+        0 8px 24px rgba(0,0,0,0.12) !important;
 }
 
 </style>
@@ -97,8 +113,7 @@ text-transform:uppercase;
 ">
 ALL PRODUCTS
 </div>
-""", unsafe_allow_html=True
-)
+""", unsafe_allow_html=True)
 
 st.markdown("""
 <h1 style="
@@ -106,13 +121,11 @@ font-size:90px;
 font-weight:900;
 line-height:1;
 margin-bottom:25px;
-font-family:inherit;
 ">
 <span style="color:#1B1B3A;">Our</span>
 <span style="color:#FF6B6B;"> Products</span>
 </h1>
-""", unsafe_allow_html=True
-)
+""", unsafe_allow_html=True)
 
 st.markdown("""
 <div style="
@@ -168,7 +181,7 @@ with col3:
     )
 
 # ==================================
-# APPLY FILTERS
+# FILTER DATA
 # ==================================
 
 filtered_df = df.copy()
@@ -205,7 +218,7 @@ st.markdown(
         font-weight:600;
         margin-bottom:20px;
     ">
-    {len(filtered_df)} products found
+        {len(filtered_df)} products found
     </div>
     """,
     unsafe_allow_html=True
@@ -238,33 +251,83 @@ for i, (_, row) in enumerate(filtered_df.iterrows()):
             discount = row.get("Discount", "")
 
             st.markdown("""
-            <div style='font-size:42px; margin-bottom:10px;'>
+            <div style='font-size:50px;margin-bottom:15px;'>
             🧩
             </div>
             """, unsafe_allow_html=True)
 
-            st.subheader(product_name)
+            st.markdown(
+                f"""
+                <h3 style="
+                color:#222;
+                font-weight:800;
+                margin-bottom:8px;
+                ">
+                {product_name}
+                </h3>
+                """,
+                unsafe_allow_html=True
+            )
 
             if str(stock).lower() == "in stock":
                 st.caption("🟢 In Stock")
             else:
                 st.caption("🔴 Out of Stock")
 
-            st.write(short_desc)
+            st.markdown(
+                f"""
+                <div style="
+                color:#6B7280;
+                min-height:70px;
+                margin-bottom:15px;
+                ">
+                {short_desc}
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
 
             p1, p2 = st.columns(2)
 
             with p1:
-                st.metric(
-                    "Price",
-                    f"₹{price}"
+                st.markdown(
+                    f"""
+                    <div style="margin-top:10px;">
+                        <div style="color:#6B7280;font-size:14px;">
+                            Price
+                        </div>
+                        <div style="
+                        font-size:28px;
+                        font-weight:800;
+                        color:#111827;
+                        ">
+                            ₹{price}
+                        </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True
                 )
 
             with p2:
-                st.metric(
-                    "MRP",
-                    f"₹{mrp}"
+                st.markdown(
+                    f"""
+                    <div style="margin-top:10px;">
+                        <div style="color:#6B7280;font-size:14px;">
+                            MRP
+                        </div>
+                        <div style="
+                        font-size:28px;
+                        font-weight:800;
+                        color:#111827;
+                        ">
+                            ₹{mrp}
+                        </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True
                 )
+
+            st.write("")
 
             toggle_key = f"show_{i}"
 
@@ -272,19 +335,18 @@ for i, (_, row) in enumerate(filtered_df.iterrows()):
                 st.session_state[toggle_key] = False
 
             if st.button(
-                (
-                    "View Details"
-                    if not st.session_state[toggle_key]
-                    else "Hide Details"
-                ),
-                key=f"btn_{i}",
-                use_container_width=True
+                "View Details"
+                if not st.session_state[toggle_key]
+                else "Hide Details",
+                key=f"btn_{i}"
             ):
                 st.session_state[toggle_key] = (
                     not st.session_state[toggle_key]
                 )
 
             if st.session_state[toggle_key]:
+
+                st.markdown("---")
 
                 if str(discount).strip():
                     st.info(
@@ -306,5 +368,3 @@ for i, (_, row) in enumerate(filtered_df.iterrows()):
                 st.write(
                     f"**MRP:** ₹{mrp}"
                 )
-
-            st.divider()

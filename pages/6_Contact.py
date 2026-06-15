@@ -121,33 +121,71 @@ left_col, right_col = st.columns([1,1])
 with left_col:
 
     st.markdown("""
-    <div class="contact-card">
+    <div style="
+        background:linear-gradient(135deg,#171B45,#143E73);
+        border-radius:30px;
+        padding:35px;
+        color:white;
+    ">
 
-        <h2>Navnirmiti Eduquality</h2>
+    <h2 style="color:white;margin-top:0;">
+    Navnirmiti Eduquality
+    </h2>
 
-        <div class="contact-item">
-        📍 Hyderabad, Telangana, India
-        </div>
+    <div style="
+        background:rgba(255,255,255,0.12);
+        padding:14px;
+        border-radius:14px;
+        margin-bottom:14px;
+    ">
+    📍 Hyderabad, Telangana, India
+    </div>
 
-        <div class="contact-item">
-        📞 +91 98765 43210
-        </div>
+    <div style="
+        background:rgba(255,255,255,0.12);
+        padding:14px;
+        border-radius:14px;
+        margin-bottom:14px;
+    ">
+    📞 +91 98765 43210
+    </div>
 
-        <div class="contact-item">
-        ✉️ hello@edukitconnect.in
-        </div>
+    <div style="
+        background:rgba(255,255,255,0.12);
+        padding:14px;
+        border-radius:14px;
+        margin-bottom:14px;
+    ">
+    ✉️ hello@edukitconnect.in
+    </div>
 
-        <div class="contact-item">
-        🕒 Mon–Sat, 9am–6pm IST
-        </div>
+    <div style="
+        background:rgba(255,255,255,0.12);
+        padding:14px;
+        border-radius:14px;
+        margin-bottom:14px;
+    ">
+    🕒 Mon–Sat, 9am–6pm IST
+    </div>
 
-        <div class="whatsapp">
-        💬 Order via WhatsApp
-        </div>
+    <div style="
+        background:#2ECC71;
+        padding:14px;
+        border-radius:30px;
+        text-align:center;
+        font-weight:700;
+        margin-top:20px;
+    ">
+    💬 Order via WhatsApp
+    </div>
 
-        <div style="font-size:24px;">
-        📘 &nbsp; 📸 &nbsp; 🐦 &nbsp; ▶️
-        </div>
+    <div style="
+        text-align:center;
+        font-size:28px;
+        margin-top:25px;
+    ">
+    📘 &nbsp;&nbsp; 📸 &nbsp;&nbsp; 🐦 &nbsp;&nbsp; ▶️
+    </div>
 
     </div>
     """, unsafe_allow_html=True)
